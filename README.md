@@ -14,7 +14,8 @@
 
 ## Updates
 
-* [2025-03] Release model weights, training and evaluation dataset, training and evaluation scripts, and the data curation scripts of 3D-Fixer. 
+* [2026-03] Release model weights, training and evaluation dataset, training and evaluation scripts, and the data curation scripts of 3D-Fixer. 
+* [2026-11] We thank [@Azx030512](https://github.com/Azx030512) for identifying a normalization error in our evaluation script that affected 3D-Fixer’s object-level Chamfer distance (CD-O) and F-score (FS-O) on the MIDI-3D-FRONT dataset. We have corrected the script and updated the arXiv version of our paper.
 
 <!-- Installation -->
 ## Installation

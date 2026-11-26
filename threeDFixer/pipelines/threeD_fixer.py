@@ -685,6 +685,6 @@ class ThreeDFixerPipeline(Pipeline):
             for k in formats:
                 out_rf[k].append(sub_rf[k][0])
 
-        return out_rf, coarse_ss, ss, coarse_trans_list, coarse_scale_list, fine_trans_list, fine_scale_list
+        return out_rf, coarse_trans_list, coarse_scale_list, fine_trans_list, fine_scale_list
 
     

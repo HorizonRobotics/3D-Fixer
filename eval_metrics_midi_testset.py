@@ -165,8 +165,8 @@ def compute_object_level_metrics(pred_vertices, gt_vertices, eps=1e-6):
     iou = compute_volume_iou(pred_vertices_pt.unsqueeze(0), gt_vertices_pt.unsqueeze(0)).item()
 
     def normalize_(tensor):
-        min_vals = tensor.min(dim=1, keepdim=True)[0]
-        max_vals = tensor.max(dim=1, keepdim=True)[0]
+        min_vals = tensor.min(dim=0, keepdim=True)[0]
+        max_vals = tensor.max(dim=0, keepdim=True)[0]
 
         ranges = max_vals - min_vals
         ranges = torch.where(ranges == 0, torch.ones_like(ranges), ranges)
@@ -194,7 +194,8 @@ def compute_object_level_metrics(pred_vertices, gt_vertices, eps=1e-6):
     f1 = (2.0 * precision * recall) / (precision + recall + eps)
     metrics = {
         'IoU': iou,
-        'Chamfer': (dist_gt_pred.mean() + dist_pred_gt.mean()) / 2,
+        # Reference: https://github.com/VAST-AI-Research/MIDI-3D/blob/main/midi/utils/chamfer_distance/chamfer_distance.cu#L38
+        'Chamfer': (dist_gt_pred**2).mean() + (dist_pred_gt**2).mean(),
         'Precision': precision,
         'Recall': recall,
         'F1': f1
@@ -227,7 +228,8 @@ def compute_scene_level_metrics(all_pred_vertices, all_gt_vertice, eps=1e-6):
     recall = 100.0 * (dist_gt_pred < 0.1).mean()
     f1 = (2.0 * precision * recall) / (precision + recall + eps)
     metrics = {
-        'Chamfer': (dist_gt_pred.mean() + dist_pred_gt.mean()) / 2,
+        # Reference: https://github.com/VAST-AI-Research/MIDI-3D/blob/main/midi/utils/chamfer_distance/chamfer_distance.cu#L38
+        'Chamfer': (dist_gt_pred**2).mean() + (dist_pred_gt**2).mean(),
         'Precision': precision,
         'Recall': recall,
         'F1': f1
@@ -259,7 +261,7 @@ if __name__ == '__main__':
     save_root = opt.output_dir
     src_root = f'{midi_test_src}/3D-FRONT-TEST-RENDER'
     metadata_list = sorted(glob(os.path.join(src_root, '*/*/meta.json')))
-    src_surf_root = f'{midi_test_src}/3D-FRONT-TEST-SCENE'
+    src_surf_root = f'{midi_test_src}/3D-FRONT-TEST-SURFACE'
     with open(os.path.join(midi_test_src, 'midi_test_room_ids.json'), 'r') as f:
         midi_test_room_list = json.load(f)
     with open(os.path.join(midi_test_src, 'midi_test_furniture_ids.json'), 'r') as f:
